@@ -26,7 +26,7 @@
                 <span class="header__button-text">REGISTER NOW</span>
             </a>
             <a href="#" class="header__button-light">
-                <span class="header__button-light-text">Register Now &#8594;</span>
+                <span class="header__button-light-text">Register Now <i class="fa-solid fa-arrow-right-long"></i></span>
             </a>
         </div>
     </header>
@@ -298,8 +298,8 @@
             <div class="exhibition-bottom">
                 <img src="assets/images/slider-curve-bg.png" alt="" class="exhibition-shape" aria-hidden="true">
                 <div class="exhibition-navigation">
-                    <button class="exhibition-prev" aria-label="Previous highlight"><span>&#10229;</span></button>
-                    <button class="exhibition-next" aria-label="Next highlight"><span>&#10230;</span></button>
+                    <button class="exhibition-prev" aria-label="Previous highlight"> <i class="fa-solid fa-arrow-left-long"></i></button>
+                    <button class="exhibition-next" aria-label="Next highlight"> <i class="fa-solid fa-arrow-right-long"></i></button>
                 </div>
             </div>
         </section>
@@ -371,28 +371,50 @@
         });
 
         // Hero gallery sliders
-        document.addEventListener("DOMContentLoaded", () => {
-            const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            const commonOptions = {
-                direction: "vertical",
-                loop: true,
-                slidesPerView: 2.2,
-                spaceBetween: 20,
-                speed: 3000,
-                allowTouchMove: true,
-                grabCursor: true,
-                keyboard: { enabled: true, onlyInViewport: true },
-                mousewheel: { forceToAxis: true },
-                autoplay: reducedMotion ? false : {
-                    delay: 0,
-                    disableOnInteraction: false,
-                    pauseOnMouseEnter: true,
-                },
-            };
-            new Swiper(".gallery--one", commonOptions);
-            new Swiper(".gallery--two", commonOptions);
-            new Swiper(".gallery--three", commonOptions);
-        });
+document.addEventListener("DOMContentLoaded", () => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const baseOptions = {
+        direction: "vertical",
+        loop: true,
+        slidesPerView: 2.2,
+        spaceBetween: 20,
+        allowTouchMove: true,
+        grabCursor: true,
+        keyboard: { enabled: true, onlyInViewport: true },
+        mousewheel: { forceToAxis: true },
+    };
+
+    new Swiper(".gallery--one", {
+        ...baseOptions,
+        speed: 2000,
+        autoplay: reducedMotion ? false : {
+            delay: 0,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+        },
+    });
+
+    new Swiper(".gallery--two", {
+        ...baseOptions,
+        speed: 2300,
+        autoplay: reducedMotion ? false : {
+            delay: 0,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+        },
+    });
+
+    new Swiper(".gallery--three", {
+        ...baseOptions,
+        speed: 2600,
+        autoplay: reducedMotion ? false : {
+            delay: 0,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+        },
+    });
+});
 
         // Schools choice slider
 new Swiper(".schools-choice__slider", {
