@@ -1723,3 +1723,9 @@ textarea:focus-visible {
     background: #3F186A;
     opacity: 1;
 }
+
+.gallery,
+.gallery .swiper,
+.gallery .swiper-wrapper {
+    touch-action: pan-y;
+}
